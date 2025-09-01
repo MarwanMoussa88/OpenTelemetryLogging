@@ -23,11 +23,11 @@ namespace OpenTelemetryLogging.Extensions
 
         public static IHostApplicationBuilder ConfigureLogging(this IHostApplicationBuilder builder)
         {
+            builder.Services.AddSingleton<IHttpLoggingInterceptor,RedactingHttpLoggingMiddleware>();
             builder.Logging.ClearProviders();
             builder.Services.AddHttpLogging(options =>
             {
-                options.LoggingFields = HttpLoggingFields.All;
-                options.CombineLogs = true;
+                options.LoggingFields = HttpLoggingFields.None;
 
             });
             builder.Logging.AddJsonConsole(options =>

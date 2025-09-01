@@ -10,9 +10,9 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    //app.UseSwagger();
-    //app.UseSwaggerUI();
-    app.UseDeveloperExceptionPage();
+    app.UseSwagger();
+    app.UseSwaggerUI();
+    //app.UseDeveloperExceptionPage();
 }
 else
     app.UseExceptionHandler("/error");
@@ -28,9 +28,9 @@ app.UseAuthorization();
 
 app.UseStatusCodePages();
 
-app.MapGet("api/Log", (object obj) =>
+app.MapPost("api/Log", ([FromQuery] int Id) =>
 {
-    return obj;
+    return new Random().Next();
 });
 
 app.MapGet("Test", () =>
