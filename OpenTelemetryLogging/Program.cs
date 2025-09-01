@@ -28,7 +28,7 @@ app.UseAuthorization();
 
 app.UseStatusCodePages();
 
-app.MapGet("api/Log", (object obj) =>
+app.MapPost("api/Log", ([FromQuery] int obj) =>
 {
     return obj;
 });
